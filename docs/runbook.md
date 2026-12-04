@@ -19,10 +19,22 @@ It refreshes the data, rebuilds, copies into `../davidveksler.com/public/commits
 - If it says "Site already current", nothing changed.
 - Report the new total and date to David, nothing more.
 
+## Weekly schedule (this PC)
+
+Windows scheduled task `ai-commit-report-weekly` runs `scripts\publish-weekly.ps1` every Monday 03:30 (catches up after the PC was off), which runs `publish.ps1` and logs to `.cache\weekly\<timestamp>.log` (last 12 kept). David authorized this recurring deploy on 2026-12-03. A dirty `davidveksler.com` tree makes a run fail, so read the newest log if the page looks stale.
+
+```powershell
+scripts\register-weekly-task.ps1                       # create or replace; -Day Friday -At 05:00 to change
+scripts\register-weekly-task.ps1 -Remove               # delete the task
+Start-ScheduledTask ai-commit-report-weekly            # run it now (this deploys)
+Get-ScheduledTaskInfo ai-commit-report-weekly          # last/next run, last result
+```
+
 ## Manual steps (only when debugging)
 
 ```powershell
-scriptsefresh.ps1 [--skip-fetch]                         # collect, sessions, aggregate, build, og
+scripts
+efresh.ps1 [--skip-fetch]                         # collect, sessions, aggregate, build, og
 python scripts/aggregate.py ; python scripts/build.py ; python scripts/og.py   # config-only change
 python scripts/sync_site.py                                # copy into ../davidveksler.com
 ```
