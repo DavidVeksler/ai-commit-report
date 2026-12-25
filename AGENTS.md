@@ -7,7 +7,7 @@
 | What the tool does, setup, every config field | `README.md` |
 | Update the live demo (one command: `scripts\publish.ps1`) | `docs/runbook.md` § fast path |
 | Change a knob (profile, site head tags, workday, masking, chart rows) | `data/report-config.json` |
-| Rename or reveal a repo in the bubble chart | `data/display-names.json` |
+| Rename or reveal a repo in the repo treemap | `data/display-names.json` |
 | Change the playbook section (demo only) | `data/playbook.html` |
 | Change the page design or copy | `src/report.html` (template; `__TOKENS__` are filled by `scripts/build.py`) |
 | Change identity matching, masking, config loading | `scripts/common.py` |

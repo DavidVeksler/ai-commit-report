@@ -4,7 +4,7 @@ Turn your GitHub history into a one-page, interactive report of how you ship wit
 
 **Demo:** [davidveksler.com/commits](https://davidveksler.com/commits/), built from 11,000+ commits across 168 repos in 2026.
 
-[![The demo report's hero: 11,148 commits in 2026](docs/screenshot.webp)](https://davidveksler.com/commits/)
+[![The demo report's hero: 12,509 commits in 2026](docs/screenshot.webp)](https://davidveksler.com/commits/)
 
 It reads every repo your account can see, public and private, on every branch. Raw commit data stays on your machine in `.cache/`; only aggregate counts reach the page, and private repos show as a bare commit count unless you give them a public label.
 
@@ -42,7 +42,7 @@ Everything lives in `data/report-config.json`:
 | `workday` | Your working hours; the clock chart shades everything outside them. |
 | `exclude_owners` | Owners to skip entirely. |
 | `mask_owners`, `mask_repos` | Owners or `owner/repo` names that always render as a bare number (an employer org, a private side project). Use `python scripts/mask.py name` to get a `sha256:` entry that keeps the name itself out of a public config. |
-| `top_repos`, `label_min_radius`, `number_min_radius` | Repo bubble chart size and labeling. |
+| `top_repos`, `label_min_radius`, `number_min_radius` | How many repos the treemap shows, and the smallest tile (half its shorter side, in px) that gets a name or a number. |
 | `shell_buckets`, `tool_labels`, `tool_chart_rows` | How agent tool calls are grouped in the "one prompt, N actions" chart. |
 | `languages`, `language_min_commits` | File extension to language mapping. |
 
