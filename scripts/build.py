@@ -66,7 +66,7 @@ def head(stats):
 def main():
     stats = json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8"))
     # Fields the page never reads stay out of the published source.
-    for unused in ("top_words", "top_verbs", "hour_dow", "worktree_agent_merges"):
+    for unused in ("top_words", "top_verbs", "worktree_agent_merges"):
         stats.pop(unused, None)
     page = (ROOT / "src" / "report.html").read_text(encoding="utf-8")
     tokens = {
