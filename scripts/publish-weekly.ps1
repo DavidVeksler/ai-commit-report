@@ -9,9 +9,9 @@ $log = Join-Path $logDir ("{0:yyyy-MM-dd-HHmm}.log" -f (Get-Date))
 $env:PATH = "$env:USERPROFILE\bin;$env:PATH"   # gh/git credential shims (see ~/AGENTS.md)
 
 "[{0:u}] start" -f (Get-Date) | Tee-Object $log
-& "$PSScriptRoot\publish.ps1" *>&1 | Tee-Object $log -Append
-$code = if ($?) { 0 } else { 1 }
-if ($LASTEXITCODE) { $code = $LASTEXITCODE }
+$code = 0
+try { & "$PSScriptRoot\publish.ps1" *>&1 | Tee-Object $log -Append }
+catch { $code = 1; "ERROR: $_" | Tee-Object $log -Append }   # without this a throw ends the run with nothing logged
 "[{0:u}] exit $code" -f (Get-Date) | Tee-Object $log -Append
 
 Get-ChildItem $logDir -Filter *.log | Sort-Object Name -Descending | Select-Object -Skip 12 | Remove-Item -Force

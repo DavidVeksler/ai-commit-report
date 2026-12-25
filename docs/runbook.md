@@ -21,7 +21,7 @@ It refreshes the data, rebuilds, copies into `../davidveksler.com/public/commits
 
 ## Weekly schedule (this PC)
 
-Windows scheduled task `ai-commit-report-weekly` runs `scripts\publish-weekly.ps1` every Monday 03:30 (catches up after the PC was off), which runs `publish.ps1` and logs to `.cache\weekly\<timestamp>.log` (last 12 kept). David authorized this recurring deploy on 2026-12-03. A dirty `davidveksler.com` tree makes a run fail, so read the newest log if the page looks stale.
+Windows scheduled task `ai-commit-report-weekly` runs `scripts\publish-weekly.ps1` every Monday 03:30 (catches up after the PC was off), which runs `publish.ps1` and logs to `.cache\weekly\<timestamp>.log` (last 12 kept). David authorized this recurring deploy on 2026-12-03. A dirty `davidveksler.com` tree makes a run fail, so read the newest log if the page looks stale. A failed run logs an `ERROR:` line before `exit 1`. The task runs Windows PowerShell 5.1, where redirected native stderr is fatal under `Stop`, so in `publish.ps1` call native commands through `Invoke-Native`.
 
 ```powershell
 scripts\register-weekly-task.ps1                       # create or replace; -Day Friday -At 05:00 to change
